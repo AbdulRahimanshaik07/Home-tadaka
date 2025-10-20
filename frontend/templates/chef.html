@@ -1,0 +1,68 @@
+{% extends 'layout.html' %}
+{% block title %}Home Chef — Home Tadaka{% endblock %}
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <h1 class="text-3xl font-bold text-brand-800">Home Chef Portal</h1>
+
+  <div class="mt-8 grid md:grid-cols-3 gap-6">
+    <div class="p-6 rounded-xl border border-emerald-100">
+      <h3 class="font-semibold">Training Modules</h3>
+      <div class="mt-3 space-y-2 text-sm">
+        <button class="px-3 py-2 rounded-md bg-emerald-50 hover:bg-emerald-100 transition w-full text-left">Food Safety Basics</button>
+        <button class="px-3 py-2 rounded-md bg-emerald-50 hover:bg-emerald-100 transition w-full text-left">Menu Planning</button>
+        <button class="px-3 py-2 rounded-md bg-emerald-50 hover:bg-emerald-100 transition w-full text-left">Sourcing Ingredients</button>
+      </div>
+    </div>
+    <div class="p-6 rounded-xl border border-emerald-100">
+      <h3 class="font-semibold">Weekly Menu</h3>
+      <form id="menuForm" class="mt-3 space-y-3">
+        <textarea class="w-full border rounded-lg px-3 py-2" name="menu" rows="4" placeholder="e.g. Mon: Dal & Rice; Tue: Veggie Bowl..."></textarea>
+        <button class="px-4 py-2 rounded-lg bg-brand-600 text-white">Get AI Suggestion</button>
+      </form>
+      <div id="menuFeedback" class="mt-3 text-sm"></div>
+    </div>
+    <div class="p-6 rounded-xl border border-emerald-100">
+      <h3 class="font-semibold">Hygiene Badge</h3>
+      <div class="mt-3">
+        <div class="w-full bg-emerald-100 rounded-full h-3">
+          <div class="bg-brand-600 h-3 rounded-full" style="width: 60%"></div>
+        </div>
+        <button class="mt-3 px-3 py-2 rounded-md border border-emerald-200" data-open="certModal">Certification Checklist</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-8 p-6 rounded-xl border border-emerald-100">
+    <h3 class="font-semibold">Apply as Home Chef</h3>
+    <form id="chefForm" class="mt-3 grid md:grid-cols-2 gap-4">
+      <input class="w-full border rounded-lg px-3 py-2" name="name" placeholder="Full Name" required />
+      <input class="w-full border rounded-lg px-3 py-2" name="kitchen_photo" placeholder="Kitchen Photo URL (mock)" />
+      <input class="w-full border rounded-lg px-3 py-2" name="hygiene_score" placeholder="Hygiene Score (0-100)" />
+      <button class="md:col-span-2 px-4 py-2 rounded-lg bg-brand-600 text-white">Submit Application</button>
+    </form>
+    <div id="chefSuccess" class="hidden mt-3 text-brand-700">Application received! We'll get back soon.</div>
+  </div>
+
+  <!-- Certification Modal -->
+  <div id="certModal" class="fixed inset-0 bg-black/30 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Certification Checklist</h3>
+        <button class="p-2" data-close="certModal"><i data-feather="x"></i></button>
+      </div>
+      <ul class="mt-3 text-sm list-disc pl-5 space-y-2">
+        <li>Kitchen cleanliness verified</li>
+        <li>Ingredient sourcing compliance</li>
+        <li>Food handling certification</li>
+      </ul>
+      <div class="mt-4 text-right">
+        <button class="px-4 py-2 rounded-lg bg-brand-600 text-white" data-close="certModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}
+

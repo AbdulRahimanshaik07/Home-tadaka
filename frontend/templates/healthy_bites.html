@@ -1,0 +1,94 @@
+{% extends 'layout.html' %}
+{% block title %}Healthy Bites — Home Tadaka{% endblock %}
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="hb-root">
+  <!-- Header with cart icon -->
+  <div class="flex items-start justify-between">
+    <div class="text-center mx-auto">
+      <h1 class="text-3xl font-bold text-green-700 mb-2">Healthy Bites Available Now!</h1>
+      <p class="text-gray-700">Fresh, home-cooked meals ready for one-time delivery.</p>
+    </div>
+    <button id="hb-cart-btn" class="relative inline-flex items-center justify-center h-11 w-11 rounded-full bg-brand-600 text-white shadow hover:bg-brand-700 active:scale-95 transition">
+      <i data-feather="shopping-cart"></i>
+      <span id="hb-cart-count" class="absolute -top-1 -right-1 h-5 min-w-[20px] px-1 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">0</span>
+    </button>
+  </div>
+
+  <!-- Meal Cards -->
+  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="hb-grid">
+    {% set meals = [
+      {
+        'id': 'hb1', 'name': 'Chicken Curry', 'desc': 'Tender chicken cooked in a rich, mildly spiced curry gravy. Great protein source.',
+        'reviews': 320, 'audit': 78, 'type': 'Non-Veg', 'tags': ['High Protein','Medium Spice'], 'price': 220,
+        'img': 'https://kitchenofdebjani.com/wp-content/uploads/2023/04/easy-indian-chicken-curry-Recipe-for-beginners-Debjanir-rannaghar.jpg'
+      },
+      {
+        'id': 'hb2', 'name': 'Special Thali (Veg)', 'desc': '1 veg sabji, 2 paneer sabjis, 5 tawa roti butter, 1 raita, 1 dal, 1 jeera rice, 1 gulab jamun, 1 papad, salad.',
+        'reviews': 180, 'audit': 65, 'type': 'Veg', 'tags': ['North Indian','Complete Meal'], 'price': 250,
+        'img': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQueCeUq00nnyLe4iaHIaGL5he_ZeVAvUYGmQ&s'
+      },
+      {
+        'id': 'hb3', 'name': 'Paneer Butter Masala', 'desc': 'Soft paneer cubes in a rich, creamy tomato and cashew gravy, served with a side of love.',
+        'reviews': 512, 'audit': 72, 'type': 'Veg', 'tags': ['Rich Taste','High Calories'], 'price': 240,
+        'img': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXuJq5UB6iQvPawZmR2te-Obw6VSHsktC5MQ&s'
+      },
+      {
+        'id': 'hb4', 'name': 'Egg Biryani', 'desc': 'Fragrant basmati rice cooked with spices and boiled eggs, served with raita.',
+        'reviews': 260, 'audit': 70, 'type': 'Eggetarian', 'tags': ['Aromatic','Full Meal'], 'price': 230,
+        'img': 'https://vaya.in/recipes/wp-content/uploads/2019/01/Hyderabadi-Egg-Dum-Biryani.jpg'
+      },
+      {
+        'id': 'hb5', 'name': 'Dal Khichdi (Healthy)', 'desc': 'Butter dal khichdi, kachumber salad, 1 papad. Light and digestive.',
+        'reviews': 479, 'audit': 85, 'type': 'Vegan', 'tags': ['Digestive','Mild Spice'], 'price': 180,
+        'img': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc9DwA_SSfD_-DJHho4W7AoCHKKOoYGKnYCQ&s'
+      },
+      {
+        'id': 'hb6', 'name': 'Coconut Rice', 'desc': 'Flavorful South Indian rice dish with grated coconut, tempered with mustard and curry leaves.',
+        'reviews': 6, 'audit': 68, 'type': 'South Indian, Veg', 'tags': ['Aromatic'], 'price': 200,
+        'img': 'https://www.indianhealthyrecipes.com/wp-content/uploads/2021/05/coconut-rice-recipe-500x500.jpg'
+      }
+    ] %}
+
+    {% for m in meals %}
+    <div class="bg-white rounded-2xl shadow-lg p-4 hover:scale-105 transition-transform border border-emerald-100 flex flex-col" data-item='{"id":"{{m.id}}","name":"{{m.name}}","price":{{m.price}}}'>
+      <img class="h-44 w-full object-cover rounded-xl" src="{{ m.img }}" alt="{{ m.name }}"/>
+      <div class="mt-3 flex-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-brand-800">{{ m.name }}</h3>
+          <span class="text-xs px-2 py-1 rounded-full bg-emerald-50 text-brand-700 border border-emerald-100">{{ m.type }}</span>
+        </div>
+        <p class="mt-1 text-sm text-gray-700">{{ m.desc }}</p>
+        <div class="mt-2 text-xs text-gray-600">({{ m.reviews }} Reviews) • Audit: {{ m.audit }}%</div>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {% for t in m.tags %}
+          <span class="text-xs px-2 py-1 rounded-full bg-emerald-100 text-brand-800 border border-emerald-200">{{ t }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="mt-3 flex items-center justify-between">
+        <div class="font-semibold">₹{{ m.price }}</div>
+        <button class="hb-add px-4 py-2 rounded-xl bg-green-500 hover:bg-green-600 text-white shadow active:scale-95 transition">Add to Cart</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="hb-cart-modal" class="fixed inset-0 bg-black/30 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Your Cart</h3>
+        <button class="p-2" data-close="hb-cart-modal"><i data-feather="x"></i></button>
+      </div>
+      <div id="hb-cart-list" class="mt-3 text-sm space-y-2"></div>
+      <div class="mt-4 flex items-center justify-between">
+        <div class="font-semibold">Total: ₹<span id="hb-total">0</span></div>
+        <a href="/checkout" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition">Checkout</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% block title %}The Mart — Home Tadaka{% endblock %}
+{% block content %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="relative overflow-hidden rounded-2xl p-8 bg-gradient-to-r from-emerald-100 via-emerald-50 to-white border border-emerald-100">
+    <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-emerald-200 blur-2xl opacity-60"></div>
+    <h1 class="text-3xl font-extrabold text-brand-800">The Mart</h1>
+    <p class="mt-1 text-gray-700">Fresh produce, manufactured goods, and bundles.</p>
+    <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-green-400 to-emerald-600 text-white shadow">
+        <span class="h-2 w-2 rounded-full bg-white/90"></span> Fresh Produce
+      </span>
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-600 text-white shadow">
+        <span class="h-2 w-2 rounded-full bg-white/90"></span> Manufactured Goods
+      </span>
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-400 to-pink-600 text-white shadow">
+        <span class="h-2 w-2 rounded-full bg-white/90"></span> Bundles
+      </span>
+    </div>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="mt-6 flex flex-wrap gap-3">
+    <button class="mart-tab active px-4 py-2 rounded-full bg-brand-600 text-white shadow hover:scale-105 transition" data-cat="Fresh Produce">Fresh Produce</button>
+    <button class="mart-tab px-4 py-2 rounded-full border border-emerald-200 hover:bg-emerald-50 transition" data-cat="Manufactured Goods">Manufactured Goods</button>
+    <button class="mart-tab px-4 py-2 rounded-full border border-emerald-200 hover:bg-emerald-50 transition" data-cat="Bundles">Bundles</button>
+  </div>
+
+  <!-- Items Grid -->
+  <div id="martGrid" class="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+
+  <!-- Cart -->
+  <div class="mt-10 p-6 rounded-2xl border border-emerald-100 bg-white/70 backdrop-blur">
+    <h3 class="font-semibold">Cart</h3>
+    <div id="cartList" class="mt-3 text-sm space-y-2"></div>
+    <div class="mt-3 flex items-center justify-between">
+      <span class="font-semibold">Total: ₹<span id="cartTotal">0</span></span>
+      <button id="checkoutBtn" class="px-4 py-2 rounded-lg bg-brand-600 text-white shadow hover:bg-brand-700 active:scale-95 transition">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Item Modal -->
+  <div id="itemModal" class="fixed inset-0 bg-black/30 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 id="itemTitle" class="font-semibold"></h3>
+        <button class="p-2" data-close="itemModal"><i data-feather="x"></i></button>
+      </div>
+      <img id="itemImage" class="mt-3 w-full h-40 object-cover rounded-xl border border-emerald-100" src="" alt="Item image"/>
+      <p id="itemNutrition" class="mt-2 text-sm text-gray-600"></p>
+      <div class="mt-4 text-right">
+        <button id="addToCart" class="px-4 py-2 rounded-lg bg-brand-600 text-white shadow hover:bg-brand-700 active:scale-95 transition">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}
+

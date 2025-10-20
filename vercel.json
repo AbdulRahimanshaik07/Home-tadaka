@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "name": "home-tadaka-frontend",
+  "builds": [
+    {
+      "src": "frontend/static/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/frontend/static/$1"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "/frontend/static/favicon.ico"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/templates/$1"
+    },
+
+    {
+      "src": "/api/(.*)",
+      "dest": "https://BACKEND_URL/api/$1"
+    }
+  ]
+}

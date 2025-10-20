@@ -1,0 +1,81 @@
+{% extends 'layout.html' %}
+{% block title %}Home Tadaka — Taste That Cares{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight text-brand-800">Home Tadaka — Taste That Cares.</h1>
+      <p class="mt-4 text-lg text-gray-700">A connected ecosystem of customers, home chefs, farmers, and nutrition specialists delivering healthy, verified home-cooked meals.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/customer" class="px-5 py-3 rounded-lg bg-brand-600 text-white shadow hover:translate-y-[-2px] hover:bg-brand-700 transition">Order Healthy Meals</a>
+        <a href="/chef" class="px-5 py-3 rounded-lg border border-brand-600 text-brand-700 hover:bg-emerald-50 transition">Become a Home Chef</a>
+        <a href="/mart" class="px-5 py-3 rounded-lg border border-emerald-200 hover:bg-emerald-50 transition">Explore The Mart</a>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="absolute -inset-10 rounded-full bg-gradient-to-tr from-emerald-100 to-emerald-200 blur-3xl"></div>
+      <img class="relative rounded-2xl shadow-xl ring-1 ring-emerald-200" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" alt="Healthy food"/>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="py-16 bg-emerald-50 border-y border-emerald-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl font-bold text-brand-800 mb-8">How It Works</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white"><i data-feather="search"></i></div>
+        <h3 class="mt-4 font-semibold">Step 1: Discover Meals</h3>
+        <p class="text-sm text-gray-600">Browse curated home-chef meals with verified ingredients.</p>
+      </div>
+      <div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white"><i data-feather="shopping-cart"></i></div>
+        <h3 class="mt-4 font-semibold">Step 2: Place Order</h3>
+        <p class="text-sm text-gray-600">Order one-time or subscribe to nutritionist-approved plans.</p>
+      </div>
+      <div class="p-6 bg-white rounded-xl shadow hover:shadow-md transition">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white"><i data-feather="activity"></i></div>
+        <h3 class="mt-4 font-semibold">Step 3: Track Nutrition</h3>
+        <p class="text-sm text-gray-600">Monitor calories, protein, and meal history using dashboards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl font-bold text-brand-800 mb-8">What Customers Say</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl bg-white border border-emerald-100 shadow-sm">
+        <p class="text-gray-700">“Nutritious and tasty. The dashboard helps me stay on track.”</p>
+        <button class="mt-4 text-brand-700 text-sm underline" data-open="testimonialModal">Read more</button>
+      </div>
+      <div class="p-6 rounded-xl bg-white border border-emerald-100 shadow-sm">
+        <p class="text-gray-700">“Love supporting home chefs. Ingredients are so fresh!”</p>
+      </div>
+      <div class="p-6 rounded-xl bg-white border border-emerald-100 shadow-sm">
+        <p class="text-gray-700">“Subscription plan simplified my weekday meals.”</p>
+      </div>
+    </div>
+  </div>
+  <!-- Modal -->
+  <div id="testimonialModal" class="fixed inset-0 bg-black/30 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Customer Story</h3>
+        <button class="p-2" data-close="testimonialModal"><i data-feather="x"></i></button>
+      </div>
+      <p class="mt-4 text-gray-700">Switching to Home Tadaka helped me maintain a balanced diet while enjoying authentic, home-cooked flavors. The nutrition dashboard is a game changer.</p>
+      <div class="mt-6 text-right">
+        <button class="px-4 py-2 rounded-lg bg-brand-600 text-white" data-close="testimonialModal">Close</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

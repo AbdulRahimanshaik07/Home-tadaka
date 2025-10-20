@@ -1,0 +1,12 @@
+Flask==3.0.3
+Flask-Cors==4.0.1
+pymongo==4.7.2
+dnspython==2.6.1
+python-dotenv==1.0.0
+
+gunicorn==20.1.0
+
+# Notes:
+# - This requirements file is suitable for deploying the backend to a Python host (Render/Heroku/Cloud Run).
+# - When using Vercel only for the frontend, keep this requirements.txt for the backend repo or for a separate deployment.
+

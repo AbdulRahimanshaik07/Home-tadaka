@@ -1,0 +1,27 @@
+{
+  "meals": [
+    {
+      "meal_name": "Veggie Bowl",
+      "chef_id": null,
+      "ingredients": ["Quinoa", "Broccoli", "Chickpeas"],
+      "nutrition_info": {"calories": 480, "protein": 22},
+      "price": 220,
+      "photo": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      "meal_name": "Dal & Brown Rice",
+      "chef_id": null,
+      "ingredients": ["Dal", "Brown Rice", "Spinach"],
+      "nutrition_info": {"calories": 520, "protein": 20},
+      "price": 180,
+      "photo": "https://images.unsplash.com/photo-1543352634-8730d3c4e7e2?q=80&w=800&auto=format&fit=crop"
+    }
+  ],
+  "ingredients": [
+    {"name": "Tomato", "category": "Fresh Produce", "price": 20, "stock": 100, "source": "Local Farm", "nutrition": {"vitaminC": 20}},
+    {"name": "Olive Oil", "category": "Manufactured Goods", "price": 350, "stock": 50, "source": "Brand A", "nutrition": {"fat": 14}},
+    {"name": "Weekly Veggie Pack", "category": "Bundles", "price": 499, "stock": 30, "source": "Assorted", "nutrition": {}}
+  ]
+}
+
+
